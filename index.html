@@ -70,31 +70,65 @@ footer a{color:white}
   </div>
 </section>
 
+section id="shopping">
+
 <section id="shopping">
   <h2>🛍️ Our Shopping Collection</h2>
+  <p>Discover Something Beautiful at Vrinda World!</p>
+
   <div class="product-grid">
+
     <div class="card">
       <h3>👗 Fashion Collection</h3>
-      <p>Price: ₹499</p>
-      <button onclick="addToCart('Fashion Collection',499)">Add to Cart</button>
+      <p>Beautiful Fashion Products</p>
+      <h3>₹499</h3>
+      <button onclick="addToCart('Fashion Collection',499)">
+        Add to Cart
+      </button>
+      <button onclick="buyNow('Fashion Collection',499)">
+        Buy Now
+      </button>
     </div>
+
     <div class="card">
       <h3>🎀 Accessories</h3>
-      <p>Price: ₹299</p>
-      <button onclick="addToCart('Accessories',299)">Add to Cart</button>
+      <p>Lovely Accessories</p>
+      <h3>₹299</h3>
+      <button onclick="addToCart('Accessories',299)">
+        Add to Cart
+      </button>
+      <button onclick="buyNow('Accessories',299)">
+        Buy Now
+      </button>
     </div>
+
     <div class="card">
       <h3>🎁 Gift Collection</h3>
-      <p>Price: ₹199</p>
-      <button onclick="addToCart('Gift Collection',199)">Add to Cart</button>
+      <p>Special Gifts for Everyone</p>
+      <h3>₹199</h3>
+      <button onclick="addToCart('Gift Collection',199)">
+        Add to Cart
+      </button>
+      <button onclick="buyNow('Gift Collection',199)">
+        Buy Now
+      </button>
     </div>
+
     <div class="card">
       <h3>🌸 Special Collection</h3>
-      <p>Price: ₹399</p>
-      <button onclick="addToCart('Special Collection',399)">Add to Cart</button>
+      <p>Exclusive Vrinda Collection</p>
+      <h3>₹399</h3>
+      <button onclick="addToCart('Special Collection',399)">
+        Add to Cart
+      </button>
+      <button onclick="buyNow('Special Collection',399)">
+        Buy Now
+      </button>
     </div>
+
   </div>
 </section>
+
 
 <section id="cartBox">
   <h2>🛒 My Cart</h2>
@@ -312,6 +346,19 @@ document.getElementById("galleryUpload").addEventListener("change",function(even
     reader.readAsDataURL(file);
   });
 });
+function buyNow(name, price) {
+  addToCart(name, price);
+
+  alert(
+    "🌸 VRINDA WORLD\n\n" +
+    "Product: " + name +
+    "\nPrice: ₹" + price +
+    "\n\nProduct cart mein add ho gaya hai!"
+  );
+
+  document.getElementById("cartBox")
+    .scrollIntoView({ behavior: "smooth" });
+}
 </script>
 
 </body>
