@@ -161,6 +161,19 @@ section id="shopping">
   <div id="galleryPreview" class="gallery-grid"></div>
 </section>
 
+<section id="chat" style="background:#fce4ec;padding:30px;text-align:center;">
+  <h2 style="color:#9b2674;">💬 Vrinda World Chat</h2>
+  <p>Welcome! Send us your message.</p>
+
+  <input type="text" id="chatName" placeholder="Your Name">
+
+  <textarea id="chatMessage" placeholder="Write your message here..." rows="4"></textarea>
+
+  <button onclick="sendChatMessage()">Send Message</button>
+
+  <div id="chatResponse"></div>
+</section>
+
 
 <section id="blog">
   <h2>📝 VRINDA WORLD BLOG</h2>
@@ -385,6 +398,25 @@ document.getElementById("galleryUpload").addEventListener("change", function(eve
     preview.appendChild(img);
   });
 });
+
+function sendChatMessage() {
+  const name = document.getElementById("chatName").value.trim();
+  const message = document.getElementById("chatMessage").value.trim();
+  const response = document.getElementById("chatResponse");
+
+  if (!name || !message) {
+    alert("Please enter your name and message!");
+    return;
+  }
+
+  response.innerHTML =
+    "<p>🌸 Thank you, " +
+    name.replace(/[&<>"']/g, "") +
+    "! Your message is ready.</p>";
+
+  document.getElementById("chatMessage").value = "";
+}
+
 </script>
 
 </body>
