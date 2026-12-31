@@ -72,15 +72,13 @@ footer a{color:white}
   </div>
 </section>
 
-section id="shopping">
-
 <section id="shopping">
   <h2>🛍️ Our Shopping Collection</h2>
   <p>Discover Something Beautiful at Vrinda World!</p>
 
   <div class="product-grid">
 
-    <div class="card">
+    <div class="card" data-category="women">
   <img src="https://images.unsplash.com/photo-1610030469983-98e550d6193c?w=600"
      alt="Women's Fashion"
      style="width:100%;height:220px;object-fit:cover;border-radius:12px;">
@@ -92,7 +90,7 @@ section id="shopping">
   <button onclick="buyNow('Womens Fashion',499)">Buy Now</button>
 </div>
 
-<div class="card">
+<div class="card" data-category="men">
   <img src="https://images.unsplash.com/photo-1617137968427-85924c800a22?w=600"
      alt="Men's Fashion"
      style="width:100%;height:220px;object-fit:cover;border-radius:12px;">
@@ -104,7 +102,7 @@ section id="shopping">
   <button onclick="buyNow('Mens Fashion',599)">Buy Now</button>
 </div>
 
-<div class="card">
+<div class="card" data-category="kids">
   <img src="https://images.unsplash.com/photo-1519238263530-99bdd11df2ea?w=600"
      alt="Kids Fashion"
      style="width:100%;height:220px;object-fit:cover;border-radius:12px;">
@@ -116,7 +114,7 @@ section id="shopping">
   <button onclick="buyNow('Kids Fashion',399)">Buy Now</button>
 </div>
 
-    <div class="card">
+    <div class="card" data-category="accessories">
   <img src="https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?w=600"
        alt="Fashion Jewellery"
        style="width:100%;height:220px;object-fit:cover;border-radius:12px;">
@@ -134,7 +132,7 @@ section id="shopping">
   </button>
 </div>
 
-    <div class="card">
+   <div class="card" data-category="gifts">
   <img src="https://images.unsplash.com/photo-1513201099705-a9746e1e201f?w=600"
        alt="Gift Collection"
        style="width:100%;height:220px;object-fit:cover;border-radius:12px;">
@@ -556,7 +554,17 @@ function sendHelp() {
 
   document.getElementById("helpMessage").value = "";
 }
+function filterProducts(category) {
+  const cards = document.querySelectorAll("#shopping .product-grid .card");
 
+  cards.forEach(function(card) {
+    if (category === "all" || card.dataset.category === category) {
+      card.style.display = "block";
+    } else {
+      card.style.display = "none";
+    }
+  });
+}
 </script>
 
 </body>
