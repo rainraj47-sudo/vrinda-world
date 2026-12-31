@@ -188,6 +188,61 @@ section id="shopping">
   <div id="ideaResponse"></div>
 </section>
 
+<section id="talent" style="background:#fff0f7;padding:30px;text-align:center;">
+  <h2 style="color:#9b2674;">🌟 Vrinda World Talent</h2>
+
+  <p>Showcase Your Amazing Talent!</p>
+
+  <div class="card">
+    <h3>🎨 Drawing & Art</h3>
+    <p>Share your creativity.</p>
+  </div>
+
+  <div class="card">
+    <h3>🎤 Singing</h3>
+    <p>Share your musical talent.</p>
+  </div>
+
+  <div class="card">
+    <h3>💃 Dance</h3>
+    <p>Show your dancing talent.</p>
+  </div>
+
+  <div class="card">
+    <h3>✨ Other Talents</h3>
+    <p>Show us what makes you special.</p>
+  </div>
+</section>
+
+<section id="help" style="background:#f3e5f5;padding:30px;text-align:center;">
+  <h2 style="color:#8e24aa;">🆘 Vrinda World Help & Support</h2>
+
+  <p>How can we help you?</p>
+
+  <div class="card">
+    <h3>🛍️ Shopping Help</h3>
+    <p>Get help with shopping and cart.</p>
+  </div>
+
+  <div class="card">
+    <h3>📸 Gallery Help</h3>
+    <p>Learn how to upload and preview photos.</p>
+  </div>
+
+  <div class="card">
+    <h3>💬 Chat Help</h3>
+    <p>Need help? Write your question below.</p>
+  </div>
+
+  <input type="text" id="helpName" placeholder="Your Name">
+
+  <textarea id="helpMessage" rows="4" placeholder="Write your question..."></textarea>
+
+  <button onclick="sendHelp()">Send Question</button>
+
+  <div id="helpResponse"></div>
+</section>
+
 
 <section id="blog">
   <h2>📝 VRINDA WORLD BLOG</h2>
@@ -446,6 +501,23 @@ function submitIdea() {
     "! Your idea has been received in this demo.";
 
   document.getElementById("ideaMessage").value = "";
+}
+
+function sendHelp() {
+  const name = document.getElementById("helpName").value.trim();
+  const message = document.getElementById("helpMessage").value.trim();
+
+  if (!name || !message) {
+    alert("Please enter your name and question!");
+    return;
+  }
+
+  document.getElementById("helpResponse").innerHTML =
+    "🌸 Thank you, " +
+    name.replace(/[&<>"']/g, "") +
+    "! Your question is ready in this demo.";
+
+  document.getElementById("helpMessage").value = "";
 }
 
 </script>
