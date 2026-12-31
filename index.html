@@ -102,6 +102,14 @@ footer a{color:white}
   <h2>🛍️ Our Shopping Collection</h2>
   <p>Discover Something Beautiful at Vrinda World!</p>
 <div style="text-align:center;padding:15px;">
+  <input
+    type="text"
+    id="productSearch"
+    placeholder="🔍 Search your favourite product..."
+    onkeyup="searchProducts()"
+    style="width:90%;max-width:400px;padding:13px;border:2px solid #d94fa8;border-radius:25px;font-size:15px;">
+</div>
+ <div style="text-align:center;padding:15px;">
   <h2 style="color:#9b2674;">🌸 Shop By Category</h2>
   <button onclick="filterProducts('women')">👗 Women</button>
   <button onclick="filterProducts('men')">👔 Men</button>
@@ -597,6 +605,20 @@ function filterProducts(category) {
 
   cards.forEach(function(card) {
     if (category === "all" || card.dataset.category === category) {
+      card.style.display = "block";
+    } else {
+      card.style.display = "none";
+    }
+  });
+}
+function searchProducts() {
+  const input = document.getElementById("productSearch").value.toLowerCase();
+  const cards = document.querySelectorAll("#shopping .product-grid .card");
+
+  cards.forEach(function(card) {
+    const productName = card.innerText.toLowerCase();
+
+    if (productName.includes(input)) {
       card.style.display = "block";
     } else {
       card.style.display = "none";
