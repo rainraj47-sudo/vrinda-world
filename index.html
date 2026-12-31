@@ -150,12 +150,17 @@ section id="shopping">
   </div>
 </section>
 
-<section id="gallery" style="background:#fff0f7">
-  <h2>🌸 My Gallery</h2>
+
+<section id="gallery" style="background:#fff0f7;padding:30px;text-align:center;">
+  <h2 style="color:#9b2674;">🌸 My Gallery</h2>
+
   <p>Choose photos to preview on this device.</p>
+
   <input type="file" id="galleryUpload" accept="image/*" multiple>
+
   <div id="galleryPreview" class="gallery-grid"></div>
 </section>
+
 
 <section id="blog">
   <h2>📝 VRINDA WORLD BLOG</h2>
@@ -362,6 +367,24 @@ function buyNow(name, price) {
   document.getElementById("cartBox")
     .scrollIntoView({ behavior: "smooth" });
 }
+document.getElementById("galleryUpload").addEventListener("change", function(event) {
+  const preview = document.getElementById("galleryPreview");
+  preview.innerHTML = "";
+
+  Array.from(event.target.files).forEach(function(file) {
+    if (!file.type.startsWith("image/")) return;
+
+    const img = document.createElement("img");
+    img.src = URL.createObjectURL(file);
+    img.style.width = "140px";
+    img.style.height = "140px";
+    img.style.objectFit = "cover";
+    img.style.borderRadius = "12px";
+    img.style.margin = "8px";
+
+    preview.appendChild(img);
+  });
+});
 </script>
 
 </body>
