@@ -1,0 +1,315 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VRINDA WORLD</title>
+
+<style>
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:Arial,sans-serif;background:#fff8fc;color:#333}
+header{background:#7b1b61;color:white;padding:18px;text-align:center}
+.logo{font-size:25px;font-weight:bold;margin-bottom:12px}
+nav{display:flex;flex-wrap:wrap;justify-content:center;gap:12px}
+nav a{color:white;text-decoration:none;padding:7px;font-size:14px}
+section{padding:30px 15px;text-align:center}
+h2{color:#9b2674}
+.hero{background:linear-gradient(135deg,#f8c9e5,#ead5ff);padding:55px 15px}
+.hero h1{color:#7b1b61;font-size:34px}
+.card{background:white;padding:18px;margin:14px 0;border-radius:14px;box-shadow:0 3px 12px #ead7e4}
+button{background:#9b2674;color:white;border:0;padding:11px 18px;border-radius:8px;cursor:pointer}
+input,textarea{width:100%;padding:12px;margin:8px 0;border:1px solid #ddd;border-radius:7px}
+.product-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.product-grid .card{margin:0}
+.product-grid h3{font-size:16px}
+.gallery-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.gallery-grid img{width:100%;height:140px;object-fit:cover;border-radius:10px}
+footer{background:#7b1b61;color:white;padding:25px 12px;text-align:center}
+footer a{color:white}
+@media(max-width:500px){
+ .hero h1{font-size:27px}
+ nav{gap:5px}
+ nav a{font-size:12px;padding:5px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">🌸 VRINDA WORLD</div>
+  <nav>
+    <a href="#home">Home</a>
+    <a href="#shopping">Shopping</a>
+    <a href="#gallery">Gallery</a>
+    <a href="#blog">Blog</a>
+    <a href="#offers">Offers</a>
+    <a href="#about">About</a>
+    <a href="#account">Account</a>
+    <a href="#contact">Contact</a>
+    <a href="#cartBox">🛒 Cart (<span id="cartCount">0</span>)</a>
+  </nav>
+</header>
+
+<section id="home" class="hero">
+  <h1>Welcome to VRINDA WORLD 🌸</h1>
+  <p>A Beautiful World of Shopping, Creativity & Happiness.</p>
+  <a href="#shopping"><button>Explore Now</button></a>
+</section>
+
+<section id="about">
+  <h2>🌷 About Us</h2>
+  <div class="card">
+    <p>Welcome to VRINDA WORLD!</p>
+    <p>A special place for beautiful collections, creativity and inspiration.</p>
+  </div>
+</section>
+
+<section id="shopping">
+  <h2>🛍️ Our Shopping Collection</h2>
+  <div class="product-grid">
+    <div class="card">
+      <h3>👗 Fashion Collection</h3>
+      <p>Price: ₹499</p>
+      <button onclick="addToCart('Fashion Collection',499)">Add to Cart</button>
+    </div>
+    <div class="card">
+      <h3>🎀 Accessories</h3>
+      <p>Price: ₹299</p>
+      <button onclick="addToCart('Accessories',299)">Add to Cart</button>
+    </div>
+    <div class="card">
+      <h3>🎁 Gift Collection</h3>
+      <p>Price: ₹199</p>
+      <button onclick="addToCart('Gift Collection',199)">Add to Cart</button>
+    </div>
+    <div class="card">
+      <h3>🌸 Special Collection</h3>
+      <p>Price: ₹399</p>
+      <button onclick="addToCart('Special Collection',399)">Add to Cart</button>
+    </div>
+  </div>
+</section>
+
+<section id="cartBox">
+  <h2>🛒 My Cart</h2>
+  <div id="cartItems"></div>
+  <h3 id="cartTotal">Total: ₹0</h3>
+  <button onclick="clearCart()">Clear Cart</button>
+</section>
+
+<section id="checkout">
+  <h2>📦 Checkout Demo</h2>
+  <div class="card">
+    <p>Demo only. Do not enter real personal information.</p>
+    <input id="customerName" placeholder="Sample Name">
+    <button onclick="previewOrder()">Create Order Preview</button>
+    <div id="orderMessage"></div>
+  </div>
+</section>
+
+<section id="gallery" style="background:#fff0f7">
+  <h2>🌸 My Gallery</h2>
+  <p>Choose photos to preview on this device.</p>
+  <input type="file" id="galleryUpload" accept="image/*" multiple>
+  <div id="galleryPreview" class="gallery-grid"></div>
+</section>
+
+<section id="blog">
+  <h2>📝 VRINDA WORLD BLOG</h2>
+  <p>Stories, Fashion, Lifestyle & Inspiration</p>
+
+  <div class="card">
+    <h3>🌸 Stories & Kahaniyan</h3>
+    <p>Interesting stories and inspiring journeys.</p>
+    <button onclick="readBlog('Stories & Kahaniyan')">Read More</button>
+  </div>
+  <div class="card">
+    <h3>👗 Fashion & Style</h3>
+    <p>Fashion trends and styling ideas.</p>
+    <button onclick="readBlog('Fashion & Style')">Read More</button>
+  </div>
+  <div class="card">
+    <h3>🏡 Lifestyle</h3>
+    <p>Everyday ideas and inspiration.</p>
+    <button onclick="readBlog('Lifestyle')">Read More</button>
+  </div>
+  <div class="card">
+    <h3>💡 Tips & Knowledge</h3>
+    <p>Useful tips and interesting information.</p>
+    <button onclick="readBlog('Tips & Knowledge')">Read More</button>
+  </div>
+  <div class="card">
+    <h3>🎨 Creativity & Inspiration</h3>
+    <p>Creative ideas for everyone.</p>
+    <button onclick="readBlog('Creativity & Inspiration')">Read More</button>
+  </div>
+  <div class="card">
+    <h3>📰 Interesting Articles</h3>
+    <p>Interesting articles on different topics.</p>
+    <button onclick="readBlog('Interesting Articles')">Read More</button>
+  </div>
+</section>
+
+<section id="offers" style="background:#fff0f7">
+  <h2>🎁 Special Offers</h2>
+  <div class="card">
+    <h3>🌸 Welcome Offer</h3>
+    <h2>10% OFF</h2>
+    <p>Welcome to VRINDA WORLD!</p>
+    <p>Demo offer — no purchase or discount is processed.</p>
+  </div>
+  <div class="card">
+    <h3>🎀 Special Collection</h3>
+    <p>Explore our fashion, gifts and accessories.</p>
+    <p>New Offers Coming Soon!</p>
+  </div>
+</section>
+
+<section id="account">
+  <h2>👤 My Account</h2>
+  <div class="card">
+    <h3>🔐 Demo Login</h3>
+    <input id="loginName" placeholder="Enter Your Name">
+    <input id="loginEmail" type="email" placeholder="Enter Your Email">
+    <button onclick="loginUser()">Login</button>
+    <div id="loginMessage"></div>
+    <p>This is only a demo. No account is created.</p>
+  </div>
+</section>
+
+<section id="contact">
+  <h2>📞 Contact Us</h2>
+  <p>Welcome to the world of Vrinda!</p>
+  <p>Thank you for visiting VRINDA WORLD.</p>
+</section>
+
+<footer>
+  <h2 style="color:white">🌸 VRINDA WORLD</h2>
+  <p>Made with Love & Creativity</p>
+  <p>
+    <a href="#home">Home</a> |
+    <a href="#shopping">Shopping</a> |
+    <a href="#blog">Blog</a> |
+    <a href="#contact">Contact</a>
+  </p>
+  <p>© 2026 VRINDA WORLD. All Rights Reserved.</p>
+</footer>
+
+<script>
+let cart = [];
+
+function addToCart(name,price){
+  let item = cart.find(p => p.name === name);
+  if(item){item.qty++;}
+  else{cart.push({name:name,price:price,qty:1});}
+  updateCart();
+}
+
+function updateCart(){
+  let output = document.getElementById("cartItems");
+  output.innerHTML = "";
+  let total = 0;
+  let count = 0;
+
+  cart.forEach((item,index)=>{
+    total += item.price * item.qty;
+    count += item.qty;
+    let div = document.createElement("div");
+    div.className = "card";
+    div.textContent = item.name + " | ₹" + item.price +
+      " | Quantity: " + item.qty + " ";
+
+    let minus = document.createElement("button");
+    minus.textContent = "-";
+    minus.onclick = ()=>changeQty(index,-1);
+
+    let plus = document.createElement("button");
+    plus.textContent = "+";
+    plus.onclick = ()=>changeQty(index,1);
+
+    let remove = document.createElement("button");
+    remove.textContent = "Remove";
+    remove.onclick = ()=>removeItem(index);
+
+    div.append(minus,plus,remove);
+    output.appendChild(div);
+  });
+
+  document.getElementById("cartCount").textContent = count;
+  document.getElementById("cartTotal").textContent = "Total: ₹" + total;
+}
+
+function changeQty(index,amount){
+  cart[index].qty += amount;
+  if(cart[index].qty <= 0) cart.splice(index,1);
+  updateCart();
+}
+
+function removeItem(index){
+  cart.splice(index,1);
+  updateCart();
+}
+
+function clearCart(){
+  cart = [];
+  updateCart();
+}
+
+function previewOrder(){
+  if(cart.length === 0){
+    alert("Please add products to cart first!");
+    return;
+  }
+  let total = cart.reduce((sum,item)=>sum+item.price*item.qty,0);
+  document.getElementById("orderMessage").textContent =
+    "Demo Order Preview Created! Total: ₹" + total +
+    ". This order has not been sent or saved.";
+}
+
+function readBlog(type){
+  alert(type + "\n\nWelcome to VRINDA WORLD BLOG!");
+}
+
+function loginUser(){
+  let name = document.getElementById("loginName").value.trim();
+  let email = document.getElementById("loginEmail").value.trim();
+
+  if(!name || !email){
+    alert("Please enter your name and email!");
+    return;
+  }
+
+  document.getElementById("loginMessage").textContent =
+    "Welcome, " + name + "! Demo Login Successful. 🌸";
+}
+
+document.getElementById("galleryUpload").addEventListener("change",function(event){
+  const preview = document.getElementById("galleryPreview");
+  preview.innerHTML = "";
+
+  Array.from(event.target.files).forEach(file=>{
+    if(!file.type.startsWith("image/")) return;
+
+    const reader = new FileReader();
+    reader.onload = function(e){
+      const card = document.createElement("div");
+      const img = document.createElement("img");
+      img.src = e.target.result;
+
+      const del = document.createElement("button");
+      del.textContent = "Delete";
+      del.onclick = ()=>card.remove();
+
+      card.append(img,del);
+      preview.appendChild(card);
+    };
+    reader.readAsDataURL(file);
+  });
+});
+</script>
+
+</body>
+</html>
