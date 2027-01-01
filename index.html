@@ -436,6 +436,22 @@ footer a{color:white}
 </section>
 <section id="adminPanel" style="display:none;padding:25px;background:#fce4f3;text-align:center;border-radius:15px;">
   <h2 style="color:#9b2674;">👑 VRINDA WORLD ADMIN PANEL</h2>
+ <div class="card" style="margin-top:20px;padding:20px;">
+  <h3 style="color:#9b2674;">👥 Customer Management</h3>
+
+  <p>📦 Total Customer Orders:
+    <span id="customerOrderCount">0</span>
+  </p>
+
+  <p>💰 Total Purchase Amount:
+    ₹<span id="customerPurchaseTotal">0</span>
+  </p>
+
+  <h3 style="color:#9b2674;">📋 Customer Order History</h3>
+  <div id="customerOrderList">
+    No customer orders available.
+  </div>
+</div>
   <button onclick="adminLogout()"
 style="background:#d94fa8;color:white;padding:12px 25px;border:none;border-radius:20px;margin:10px;">
 🚪 Admin Logout
@@ -780,6 +796,40 @@ document.getElementById("shippedCount").textContent = shipped;
 }
 
 showAdminOrders();
+ function showCustomerManagement() {
+  let orders = JSON.parse(localStorage.getItem("vrindaOrders")) || [];
+
+  let count = document.getElementById("customerOrderCount");
+  let total = document.getElementById("customerPurchaseTotal");
+  let output = document.getElementById("customerOrderList");
+
+  if (!count || !total || !output) return;
+
+  count.textContent = orders.length;
+
+  let purchaseTotal = orders.reduce((sum, order) => {
+    return sum + Number(order.total || 0);
+  }, 0);
+
+  total.textContent = purchaseTotal;
+
+  if (orders.length === 0) {
+    output.innerHTML = "<p>No customer orders available.</p>";
+    return;
+  }
+
+  output.innerHTML = orders.map(order => `
+    <div class="card">
+      <h3>🆔 ${order.orderId}</h3>
+      <p>📦 ${order.items}</p>
+      <p>💰 ₹${order.total}</p>
+      <p>📅 ${order.date}</p>
+      <p>🚚 ${order.status || "Pending"}</p>
+    </div>
+  `).join("");
+}
+
+showCustomerManagement();
  function drawSalesChart() {
   const canvas = document.getElementById("salesChart");
   if (!canvas) return;
@@ -989,6 +1039,7 @@ document.getElementById("adminLogin").style.display = "none";
     showAdminOrders();
     drawSalesChart();
     showMonthlySales();
+   showCustomerManagement();
   } else {
     message.textContent = "❌ Wrong Password!";
     message.style.color = "red";
