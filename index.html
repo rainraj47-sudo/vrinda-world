@@ -436,7 +436,13 @@ footer a{color:white}
    <div class="card" style="margin-top:20px;padding:20px;">
   <h3 style="color:#9b2674;">📈 Sales Analytics</h3>
   <canvas id="salesChart" width="350" height="220"></canvas>
+<div class="card" style="margin-top:20px;padding:20px;">
+  <h3 style="color:#9b2674;">📊 Monthly Sales Report</h3>
+  <div id="monthlySalesReport">
+    Loading monthly sales...
+  </div>
 </div>
+   </div>
   </div>
 </section>
  <section id="contact">
@@ -780,6 +786,40 @@ showAdminOrders();
 }
 
 drawSalesChart();
+function showMonthlySales() {
+  let orders = JSON.parse(localStorage.getItem("vrindaOrders")) || [];
+  let monthlySales = {};
+
+  orders.forEach(order => {
+    let date = new Date(order.date);
+
+    if (isNaN(date.getTime())) return;
+
+    let month = date.toLocaleString("en-IN", {
+      month: "long",
+      year: "numeric"
+    });
+
+    monthlySales[month] = (monthlySales[month] || 0) +
+      Number(order.total || 0);
+  });
+
+  let output = document.getElementById("monthlySalesReport");
+  if (!output) return;
+
+  let months = Object.keys(monthlySales);
+
+  if (months.length === 0) {
+    output.innerHTML = "<p>No monthly sales yet.</p>";
+    return;
+  }
+
+  output.innerHTML = months.map(month =>
+    `<p>📅 ${month} — 💰 ₹${monthlySales[month]}</p>`
+  ).join("");
+}
+
+showMonthlySales();
  function showMyOrders() {
   let orders = JSON.parse(localStorage.getItem("vrindaOrders")) || [];
   let output = document.getElementById("myOrderList");
@@ -851,7 +891,8 @@ const orderId = "VW" + Date.now().toString().slice(-8);
 "<p>Thank you " + name + " for shopping with Vrinda World!</p>" +  "<h3>Order ID: " + orderId + "</h3>" +
   "<p>💖 Your order details have been emailed.</p>";
 saveOrder(orderId, orderItems, orderTotal);
-    cart.length = 0;
+  showMonthlySales();
+   cart.length = 0;
     updateCart();
 
     document.getElementById("customerName").value = "";
