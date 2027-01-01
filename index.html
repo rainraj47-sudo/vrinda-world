@@ -483,6 +483,22 @@ style="background:#d94fa8;color:white;padding:12px 25px;border:none;border-radiu
   </button>
 
   <div id="adminSearchResult"></div>
+    <div class="card" style="margin-top:20px;padding:20px;">
+  <h3 style="color:#9b2674;">🧾 Order Invoice</h3>
+
+  <input
+    type="text"
+    id="invoiceOrderId"
+    placeholder="Enter Order ID"
+    style="width:90%;padding:12px;border:2px solid #d94fa8;border-radius:20px;">
+
+  <button onclick="generateInvoice()"
+    style="background:#9b2674;color:white;padding:12px 20px;border:none;border-radius:20px;margin:10px;">
+    Generate Invoice
+  </button>
+
+  <div id="invoiceResult"></div>
+</div>
 </div>
     <p>Total Orders: <span id="adminOrderCount">0</span></p>
 <p>💰 Total Sales: ₹<span id="totalSales">0</span></p>
@@ -1136,6 +1152,46 @@ function searchAdminOrders() {
       <p>🚚 Status: ${order.status || "Pending"}</p>
     </div>
   `).join("");
+}
+function generateInvoice() {
+  let orderId = document.getElementById("invoiceOrderId").value.trim();
+
+  let orders = JSON.parse(localStorage.getItem("vrindaOrders")) || [];
+
+  let order = orders.find(o =>
+    o.orderId.toLowerCase() === orderId.toLowerCase()
+  );
+
+  let output = document.getElementById("invoiceResult");
+
+  if (!orderId) {
+    output.innerHTML = "<p>Please enter Order ID.</p>";
+    return;
+  }
+
+  if (!order) {
+    output.innerHTML = "<p>❌ Order not found!</p>";
+    return;
+  }
+
+  output.innerHTML = `
+    <div id="invoicePrint" style="background:white;padding:20px;text-align:left;border:2px solid #d94fa8;border-radius:12px;">
+      <h2 style="color:#9b2674;text-align:center;">🌸 VRINDA WORLD</h2>
+      <h3 style="text-align:center;">🧾 ORDER INVOICE</h3>
+      <hr>
+      <p><b>Order ID:</b> ${order.orderId}</p>
+      <p><b>Date:</b> ${order.date}</p>
+      <p><b>Items:</b></p>
+      <pre style="white-space:pre-wrap;">${order.items}</pre>
+      <h3>Total Amount: ₹${Number(order.total || 0)}</h3>
+      <p><b>Order Status:</b> ${order.status || "Pending"}</p>
+      <hr>
+      <p style="text-align:center;">Thank you for shopping with Vrinda World! 💖</p>
+    </div>
+    <button onclick="window.print()" style="background:#9b2674;color:white;padding:12px 20px;border:none;border-radius:20px;margin-top:12px;">
+      🖨️ Print / Save as PDF
+    </button>
+  `;
 }
 </script>
 </body>
