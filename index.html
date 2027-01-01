@@ -59,6 +59,29 @@ footer a{color:white}
  nav{gap:5px}
  nav a{font-size:12px;padding:5px}
 }
+@media print {
+  body * {
+    visibility: hidden !important;
+  }
+
+  #invoicePrint,
+  #invoicePrint * {
+    visibility: visible !important;
+  }
+
+  #invoicePrint {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    border: none !important;
+    box-shadow: none !important;
+  }
+
+  button {
+    display: none !important;
+  }
+}
 </style>
 </head>
 
