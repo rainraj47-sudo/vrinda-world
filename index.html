@@ -646,7 +646,14 @@ function searchProducts() {
     }
   });
 }
+let orderSending = false;
+
 function placeOrder() {
+  if (orderSending) {
+    alert("Your order is already being processed!");
+    return;
+  }
+
   const name = document.getElementById("customerName").value.trim();
   const phone = document.getElementById("customerPhone").value.trim();
   const address = document.getElementById("customerAddress").value.trim();
@@ -660,6 +667,8 @@ function placeOrder() {
     alert("Your cart is empty!");
     return;
   }
+
+  orderSending = true;
 
   const orderItems = cart.map(item =>
     item.name + " | Qty: " + item.qty + " | ₹" + item.price
@@ -677,9 +686,20 @@ function placeOrder() {
     order_total: "₹" + orderTotal
   }).then(function() {
     alert("Thank you " + name + "! Your order has been emailed successfully.");
+
+    cart.length = 0;
+    updateCart();
+
+    document.getElementById("customerName").value = "";
+    document.getElementById("customerPhone").value = "";
+    document.getElementById("customerAddress").value = "";
+
+    orderSending = false;
+
   }).catch(function(error) {
     alert("Email failed. Please try again.");
     console.log(error);
+    orderSending = false;
   });
 }
 </script>
