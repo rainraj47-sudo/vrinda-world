@@ -433,6 +433,10 @@ footer a{color:white}
    <div id="adminOrderList">
       No orders available.
     </div>
+   <div class="card" style="margin-top:20px;padding:20px;">
+  <h3 style="color:#9b2674;">📈 Sales Analytics</h3>
+  <canvas id="salesChart" width="350" height="220"></canvas>
+</div>
   </div>
 </section>
  <section id="contact">
@@ -711,7 +715,8 @@ function showAdminOrders() {
   if (!count || !output) return;
 
   count.textContent = orders.length;
-let sales = orders.reduce((total, order) => {
+drawSalesChart();
+ let sales = orders.reduce((total, order) => {
   return total + Number(order.total || 0);
 }, 0);
 
@@ -741,6 +746,40 @@ document.getElementById("shippedCount").textContent = shipped;
 }
 
 showAdminOrders();
+ function drawSalesChart() {
+  const canvas = document.getElementById("salesChart");
+  if (!canvas) return;
+
+  const ctx = canvas.getContext("2d");
+  const orders = JSON.parse(localStorage.getItem("vrindaOrders")) || [];
+
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+  if (orders.length === 0) {
+    ctx.font = "14px Arial";
+    ctx.fillText("No sales data available", 70, 110);
+    return;
+  }
+
+  const maxSale = Math.max(...orders.map(o => Number(o.total || 0)), 1);
+  const barWidth = Math.min(35, (canvas.width - 50) / orders.length);
+
+  orders.forEach((order, index) => {
+    const sale = Number(order.total || 0);
+    const barHeight = (sale / maxSale) * 140;
+    const x = 35 + index * barWidth;
+    const y = 175 - barHeight;
+
+    ctx.fillStyle = "#d94fa8";
+    ctx.fillRect(x, y, barWidth - 6, barHeight);
+
+    ctx.fillStyle = "#333";
+    ctx.font = "10px Arial";
+    ctx.fillText("₹" + sale, x, y - 5);
+  });
+}
+
+drawSalesChart();
  function showMyOrders() {
   let orders = JSON.parse(localStorage.getItem("vrindaOrders")) || [];
   let output = document.getElementById("myOrderList");
