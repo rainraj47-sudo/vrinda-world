@@ -705,7 +705,6 @@ function placeOrder() {
     alert("Please fill all details!");
     return;
   }
-saveOrder(orderId, orderItems, orderTotal);
   if (cart.length === 0) {
     alert("Your cart is empty!");
     return;
@@ -734,7 +733,7 @@ const orderId = "VW" + Date.now().toString().slice(-8);
   "<p>Thank you " + name + " for shopping with Vrinda World!</p>" +
   "<h3>Order ID: " + orderId + "</h3>" +
   "<p>💖 Your order details have been emailed.</p>";
-
+saveOrder(orderId, orderItems, orderTotal);
     cart.length = 0;
     updateCart();
 
