@@ -227,6 +227,21 @@ footer a{color:white}
 </p>
 </section>
 
+<section id="checkout" style="padding:25px;background:#fff0f8;text-align:center;border-radius:15px;">
+  <h2 style="color:#9b2674;">📦 Checkout</h2>
+  <p>Complete Your Order at Vrinda World!</p>
+
+  <input type="text" id="customerName" placeholder="Your Name" required style="width:90%;padding:12px;margin:8px;border:1px solid #d94fa8;border-radius:10px;">
+
+  <input type="tel" id="customerPhone" placeholder="Mobile Number" required style="width:90%;padding:12px;margin:8px;border:1px solid #d94fa8;border-radius:10px;">
+
+  <textarea id="customerAddress" placeholder="Delivery Address" required style="width:90%;padding:12px;margin:8px;border:1px solid #d94fa8;border-radius:10px;"></textarea>
+
+  <button onclick="placeOrder()" style="background:#9b2674;color:white;padding:13px 25px;border:none;border-radius:25px;">
+    💖 Place Order
+  </button>
+</section>
+
 <section id="checkout">
   <h2>📦 Checkout Demo</h2>
   <div class="card">
@@ -630,6 +645,23 @@ function searchProducts() {
       card.style.display = "none";
     }
   });
+}
+function placeOrder() {
+  const name = document.getElementById("customerName").value.trim();
+  const phone = document.getElementById("customerPhone").value.trim();
+  const address = document.getElementById("customerAddress").value.trim();
+
+  if (!name || !phone || !address) {
+    alert("Please fill all details!");
+    return;
+  }
+
+  if (cart.length === 0) {
+    alert("Your cart is empty!");
+    return;
+  }
+
+  alert("Thank you " + name + "! Your order details have been received on this page. Please contact the store to confirm your order.");
 }
 </script>
 
