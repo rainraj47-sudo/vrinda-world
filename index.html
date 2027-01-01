@@ -439,7 +439,11 @@ footer a{color:white}
 <div class="card" style="margin-top:20px;padding:20px;">
   <h3 style="color:#9b2674;">📊 Monthly Sales Report</h3>
   <div id="monthlySalesReport">
-    Loading monthly sales...
+  <button onclick="downloadSalesReport()" 
+style="background:#9b2674;color:white;padding:12px 22px;border:none;border-radius:20px;margin:12px;">
+📥 Download Sales Report
+</button>
+   Loading monthly sales...
   </div>
 </div>
    </div>
@@ -820,6 +824,41 @@ function showMonthlySales() {
 }
 
 showMonthlySales();
+function downloadSalesReport() {
+  let orders = JSON.parse(localStorage.getItem("vrindaOrders")) || [];
+
+  if (orders.length === 0) {
+    alert("No sales data available!");
+    return;
+  }
+
+  let csv = "Order ID,Date,Items,Total,Status\n";
+
+  orders.forEach(order => {
+    let row = [
+      order.orderId,
+      order.date,
+      order.items,
+      order.total,
+      order.status || "Pending"
+    ].map(value =>
+      '"' + String(value || "").replace(/"/g, '""') + '"'
+    ).join(",");
+
+    csv += row + "\n";
+  });
+
+  let file = new Blob(["\uFEFF" + csv], {
+    type: "text/csv;charset=utf-8;"
+  });
+
+  let link = document.createElement("a");
+  link.href = URL.createObjectURL(file);
+  link.download = "Vrinda_World_Sales_Report.csv";
+  link.click();
+
+  URL.revokeObjectURL(link.href);
+}
  function showMyOrders() {
   let orders = JSON.parse(localStorage.getItem("vrindaOrders")) || [];
   let output = document.getElementById("myOrderList");
