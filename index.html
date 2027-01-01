@@ -437,6 +437,12 @@ footer a{color:white}
 <section id="adminPanel" style="display:none;padding:25px;background:#fce4f3;text-align:center;border-radius:15px;">
   <h2 style="color:#9b2674;">👑 VRINDA WORLD ADMIN PANEL</h2>
  <div id="newOrderAlert"
+  <div class="card" style="margin-top:20px;padding:20px;">
+  <h3 style="color:#9b2674;">🔔 Notification History</h3>
+  <div id="notificationHistory">
+    No notifications yet.
+  </div>
+</div>
 style="display:none;background:#fff0b3;color:#9b2674;padding:15px;margin:15px;border-radius:12px;font-weight:bold;">
   🔔 New Order Received!
 </div>
@@ -834,6 +840,28 @@ showAdminOrders();
 }
 
 showCustomerManagement();
+ function showNotificationHistory() {
+  let orders = JSON.parse(localStorage.getItem("vrindaOrders")) || [];
+
+  let output = document.getElementById("notificationHistory");
+
+  if (!output) return;
+
+  if (orders.length === 0) {
+    output.innerHTML = "<p>No notifications yet.</p>";
+    return;
+  }
+
+  output.innerHTML = orders.slice().reverse().map(order => `
+    <div class="card">
+      <p>🔔 New Order Received!</p>
+      <p>🆔 Order ID: ${order.orderId}</p>
+      <p>📅 ${order.date}</p>
+    </div>
+  `).join("");
+}
+
+showNotificationHistory();
  function drawSalesChart() {
   const canvas = document.getElementById("salesChart");
   if (!canvas) return;
@@ -1050,6 +1078,7 @@ document.getElementById("adminLogin").style.display = "none";
     drawSalesChart();
     showMonthlySales();
    showCustomerManagement();
+   showNotificationHistory();
   } else {
     message.textContent = "❌ Wrong Password!";
     message.style.color = "red";
