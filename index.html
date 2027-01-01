@@ -669,7 +669,20 @@ status: "Pending"
 
   showMyOrders();
 }
+function updateOrderStatus(orderId, newStatus) {
+  let orders = JSON.parse(localStorage.getItem("vrindaOrders")) || [];
 
+  orders = orders.map(order => {
+    if (order.orderId === orderId) {
+      order.status = newStatus;
+    }
+    return order;
+  });
+
+  localStorage.setItem("vrindaOrders", JSON.stringify(orders));
+
+  showMyOrders();
+}
 function showMyOrders() {
   let orders = JSON.parse(localStorage.getItem("vrindaOrders")) || [];
   let output = document.getElementById("myOrderList");
@@ -688,6 +701,12 @@ function showMyOrders() {
       <p>💰 ₹${order.total}</p>
       <p>📅 ${order.date}</p>
    <p>🚚 Status: ${order.status || "Pending"}</p>
+   <select onchange="updateOrderStatus('${order.orderId}', this.value)">
+  <option value="Pending" ${order.status === "Pending" ? "selected" : ""}>Pending</option>
+  <option value="Confirmed" ${order.status === "Confirmed" ? "selected" : ""}>Confirmed</option>
+  <option value="Shipped" ${order.status === "Shipped" ? "selected" : ""}>Shipped</option>
+  <option value="Delivered" ${order.status === "Delivered" ? "selected" : ""}>Delivered</option>
+</select>
     </div>`
   ).join("");
 }
