@@ -416,7 +416,19 @@ footer a{color:white}
     <p>No orders found yet.</p>
   </div>
 </section>
-<section id="contact">
+<section id="adminPanel" style="padding:25px;background:#fce4f3;text-align:center;border-radius:15px;">
+  <h2 style="color:#9b2674;">👑 VRINDA WORLD ADMIN PANEL</h2>
+  <p>Welcome to Admin Dashboard</p>
+
+  <div class="card">
+    <h3>📦 Order Management</h3>
+    <p>Total Orders: <span id="adminOrderCount">0</span></p>
+    <div id="adminOrderList">
+      No orders available.
+    </div>
+  </div>
+</section>
+ <section id="contact">
   <h2>📞 Contact Us</h2>
   <p>Welcome to the world of Vrinda!</p>
   <p>Thank you for visiting VRINDA WORLD.</p>
@@ -683,7 +695,34 @@ function updateOrderStatus(orderId, newStatus) {
 
   showMyOrders();
 }
-function showMyOrders() {
+function showAdminOrders() {
+  let orders = JSON.parse(localStorage.getItem("vrindaOrders")) || [];
+
+  let count = document.getElementById("adminOrderCount");
+  let output = document.getElementById("adminOrderList");
+
+  if (!count || !output) return;
+
+  count.textContent = orders.length;
+
+  if (orders.length === 0) {
+    output.innerHTML = "<p>No orders available.</p>";
+    return;
+  }
+
+  output.innerHTML = orders.map(order =>
+    `<div class="card">
+      <h3>🆔 ${order.orderId}</h3>
+      <p>📦 ${order.items}</p>
+      <p>💰 ₹${order.total}</p>
+      <p>📅 ${order.date}</p>
+      <p>🚚 Status: ${order.status || "Pending"}</p>
+    </div>`
+  ).join("");
+}
+
+showAdminOrders();
+ function showMyOrders() {
   let orders = JSON.parse(localStorage.getItem("vrindaOrders")) || [];
   let output = document.getElementById("myOrderList");
 
