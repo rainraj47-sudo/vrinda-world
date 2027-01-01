@@ -429,6 +429,7 @@ footer a{color:white}
 <p>✅ Confirmed Orders: <span id="confirmedCount">0</span></p>
 
 <p>🎉 Delivered Orders: <span id="deliveredCount">0</span></p>
+   <p>🚚 Shipped Orders: <span id="shippedCount">0</span></p>
    <div id="adminOrderList">
       No orders available.
     </div>
@@ -718,11 +719,11 @@ document.getElementById("totalSales").textContent = sales;
   let pending = orders.filter(order => (order.status || "Pending") === "Pending").length;
   let confirmed = orders.filter(order => order.status === "Confirmed").length;
   let delivered = orders.filter(order => order.status === "Delivered").length;
-
+let shipped = orders.filter(order => order.status === "Shipped").length;
   document.getElementById("pendingCount").textContent = pending;
   document.getElementById("confirmedCount").textContent = confirmed;
   document.getElementById("deliveredCount").textContent = delivered;
-
+document.getElementById("shippedCount").textContent = shipped;
   if (orders.length === 0) {
     output.innerHTML = "<p>No orders available.</p>";
     return;
