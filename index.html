@@ -436,6 +436,10 @@ footer a{color:white}
 </section>
 <section id="adminPanel" style="display:none;padding:25px;background:#fce4f3;text-align:center;border-radius:15px;">
   <h2 style="color:#9b2674;">👑 VRINDA WORLD ADMIN PANEL</h2>
+ <div id="newOrderAlert"
+style="display:none;background:#fff0b3;color:#9b2674;padding:15px;margin:15px;border-radius:12px;font-weight:bold;">
+  🔔 New Order Received!
+</div>
  <div class="card" style="margin-top:20px;padding:20px;">
   <h3 style="color:#9b2674;">👥 Customer Management</h3>
 
@@ -962,6 +966,12 @@ function downloadSalesReport() {
 }
 
 showMyOrders();
+ let alertBox = document.getElementById("newOrderAlert");
+
+if (alertBox) {
+  alertBox.style.display = "block";
+  alertBox.innerHTML = "🔔 New Order Received! Order ID: " + orderId;
+}
 function placeOrder() {
   if (orderSending) {
     alert("Your order is already being processed!");
