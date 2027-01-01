@@ -409,7 +409,13 @@ footer a{color:white}
     <p>This is only a demo. No account is created.</p>
   </div>
 </section>
-
+<section id="myOrders" style="padding:25px;background:#fff0f8;text-align:center;">
+  <h2 style="color:#9b2674;">📦 My Orders</h2>
+  <p>Your Order History at Vrinda World</p>
+  <div id="myOrderList">
+    <p>No orders found yet.</p>
+  </div>
+</section>
 <section id="contact">
   <h2>📞 Contact Us</h2>
   <p>Welcome to the world of Vrinda!</p>
@@ -648,7 +654,43 @@ function searchProducts() {
   });
 }
 let orderSending = false;
+function saveOrder(orderId, items, total) {
+  let orders = JSON.parse(localStorage.getItem("vrindaOrders")) || [];
 
+  orders.push({
+    orderId: orderId,
+    items: items,
+    total: total,
+    date: new Date().toLocaleString()
+  });
+
+  localStorage.setItem("vrindaOrders", JSON.stringify(orders));
+
+  showMyOrders();
+}
+
+function showMyOrders() {
+  let orders = JSON.parse(localStorage.getItem("vrindaOrders")) || [];
+  let output = document.getElementById("myOrderList");
+
+  if (!output) return;
+
+  if (orders.length === 0) {
+    output.innerHTML = "<p>No orders found yet.</p>";
+    return;
+  }
+
+  output.innerHTML = orders.map(order =>
+    `<div class="card">
+      <h3>🆔 ${order.orderId}</h3>
+      <p>📦 ${order.items}</p>
+      <p>💰 ₹${order.total}</p>
+      <p>📅 ${order.date}</p>
+    </div>`
+  ).join("");
+}
+
+showMyOrders();
 function placeOrder() {
   if (orderSending) {
     alert("Your order is already being processed!");
@@ -663,7 +705,7 @@ function placeOrder() {
     alert("Please fill all details!");
     return;
   }
-
+saveOrder(orderId, orderItems, orderTotal);
   if (cart.length === 0) {
     alert("Your cart is empty!");
     return;
