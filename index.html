@@ -423,7 +423,8 @@ footer a{color:white}
   <div class="card">
     <h3>📦 Order Management</h3>
     <p>Total Orders: <span id="adminOrderCount">0</span></p>
-  <p>⏳ Pending Orders: <span id="pendingCount">0</span></p>
+<p>💰 Total Sales: ₹<span id="totalSales">0</span></p>
+   <p>⏳ Pending Orders: <span id="pendingCount">0</span></p>
 
 <p>✅ Confirmed Orders: <span id="confirmedCount">0</span></p>
 
@@ -709,7 +710,11 @@ function showAdminOrders() {
   if (!count || !output) return;
 
   count.textContent = orders.length;
+let sales = orders.reduce((total, order) => {
+  return total + Number(order.total || 0);
+}, 0);
 
+document.getElementById("totalSales").textContent = sales;
   let pending = orders.filter(order => (order.status || "Pending") === "Pending").length;
   let confirmed = orders.filter(order => order.status === "Confirmed").length;
   let delivered = orders.filter(order => order.status === "Delivered").length;
