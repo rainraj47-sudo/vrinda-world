@@ -416,7 +416,25 @@ footer a{color:white}
     <p>No orders found yet.</p>
   </div>
 </section>
-<section id="adminPanel" style="padding:25px;background:#fce4f3;text-align:center;border-radius:15px;">
+<section id="adminLogin" style="padding:25px;background:#fff0f8;text-align:center;border-radius:15px;">
+  <h2 style="color:#9b2674;">👑 VRINDA WORLD ADMIN LOGIN</h2>
+
+  <div class="card">
+    <input
+      type="password"
+      id="adminPassword"
+      placeholder="Enter Admin Password"
+      style="width:90%;padding:12px;margin:10px;border:1px solid #d94fa8;border-radius:10px;">
+
+    <button onclick="adminLogin()"
+      style="background:#9b2674;color:white;padding:12px 25px;border:none;border-radius:20px;">
+      🔐 Login
+    </button>
+
+    <p id="adminLoginMessage"></p>
+  </div>
+</section>
+<section id="adminPanel" style="display:none;padding:25px;background:#fce4f3;text-align:center;border-radius:15px;">
   <h2 style="color:#9b2674;">👑 VRINDA WORLD ADMIN PANEL</h2>
   <p>Welcome to Admin Dashboard</p>
 
@@ -954,6 +972,23 @@ saveOrder(orderId, orderItems, orderTotal);
 emailjs.init({
   publicKey: "2NmHx9HgcgqQM0kfb"
 });
+function adminLogin() {
+  const password = document.getElementById("adminPassword").value;
+  const message = document.getElementById("adminLoginMessage");
+
+  if (password === "Vrinda@123") {
+    document.getElementById("adminLogin").style.display = "none";
+    document.getElementById("adminPanel").style.display = "block";
+
+    message.textContent = "";
+    showAdminOrders();
+    drawSalesChart();
+    showMonthlySales();
+  } else {
+    message.textContent = "❌ Wrong Password!";
+    message.style.color = "red";
+  }
+}
 </script>
 </body>
 </html>
