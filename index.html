@@ -248,7 +248,8 @@ footer a{color:white}
     <p>Demo only. Do not enter real personal information.</p>
     <input id="customerName" placeholder="Sample Name">
     <button onclick="previewOrder()">Create Order Preview</button>
-    <div id="orderMessage"></div>
+   <div id="orderMessage" style="padding:20px;background:#fff0f8;border-radius:15px;text-align:center;color:#9b2674;"></div>
+ 
   </div>
 </section>
 
@@ -669,7 +670,7 @@ function placeOrder() {
   }
 
   orderSending = true;
-
+const orderId = "VW" + Date.now().toString().slice(-8);
   const orderItems = cart.map(item =>
     item.name + " | Qty: " + item.qty + " | ₹" + item.price
   ).join("\n");
@@ -685,7 +686,12 @@ function placeOrder() {
     order_items: orderItems,
     order_total: "₹" + orderTotal
   }).then(function() {
-    alert("Thank you " + name + "! Your order has been emailed successfully.");
+   document.getElementById("orderMessage").style.display = "block";
+   document.getElementById("orderMessage").innerHTML =
+  "<h2>🎉 Order Placed Successfully!</h2>" +
+  "<p>Thank you " + name + " for shopping with Vrinda World!</p>" +
+  "<h3>Order ID: " + orderId + "</h3>" +
+  "<p>💖 Your order details have been emailed.</p>";
 
     cart.length = 0;
     updateCart();
