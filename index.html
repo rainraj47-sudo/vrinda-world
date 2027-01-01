@@ -470,6 +470,20 @@ style="background:#d94fa8;color:white;padding:12px 25px;border:none;border-radiu
 
   <div class="card">
     <h3>📦 Order Management</h3>
+   <div style="margin:15px 0;">
+  <input
+    type="text"
+    id="adminOrderSearch"
+    placeholder="🔍 Search Order ID..."
+    style="width:90%;padding:12px;border:2px solid #d94fa8;border-radius:20px;">
+
+  <button onclick="searchAdminOrders()"
+    style="background:#9b2674;color:white;padding:12px 20px;border:none;border-radius:20px;">
+    Search
+  </button>
+
+  <div id="adminSearchResult"></div>
+</div>
     <p>Total Orders: <span id="adminOrderCount">0</span></p>
 <p>💰 Total Sales: ₹<span id="totalSales">0</span></p>
    <p>⏳ Pending Orders: <span id="pendingCount">0</span></p>
@@ -1091,6 +1105,37 @@ function adminLogout() {
   document.getElementById("adminPassword").value = "";
   document.getElementById("adminLoginMessage").textContent =
     "You have been logged out!";
+}
+function searchAdminOrders() {
+  let searchId = document.getElementById("adminOrderSearch").value.trim().toLowerCase();
+
+  let orders = JSON.parse(localStorage.getItem("vrindaOrders")) || [];
+
+  let result = document.getElementById("adminSearchResult");
+
+  if (!searchId) {
+    result.innerHTML = "<p>Please enter an Order ID.</p>";
+    return;
+  }
+
+  let found = orders.filter(order =>
+    order.orderId.toLowerCase().includes(searchId)
+  );
+
+  if (found.length === 0) {
+    result.innerHTML = "<p>❌ No matching order found.</p>";
+    return;
+  }
+
+  result.innerHTML = found.map(order => `
+    <div class="card">
+      <h3>🆔 ${order.orderId}</h3>
+      <p>📦 ${order.items}</p>
+      <p>💰 ₹${order.total}</p>
+      <p>📅 ${order.date}</p>
+      <p>🚚 Status: ${order.status || "Pending"}</p>
+    </div>
+  `).join("");
 }
 </script>
 </body>
