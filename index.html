@@ -436,7 +436,11 @@ footer a{color:white}
 </section>
 <section id="adminPanel" style="display:none;padding:25px;background:#fce4f3;text-align:center;border-radius:15px;">
   <h2 style="color:#9b2674;">👑 VRINDA WORLD ADMIN PANEL</h2>
-  <p>Welcome to Admin Dashboard</p>
+  <button onclick="adminLogout()"
+style="background:#d94fa8;color:white;padding:12px 25px;border:none;border-radius:20px;margin:10px;">
+🚪 Admin Logout
+</button>
+ <p>Welcome to Admin Dashboard</p>
 
   <div class="card">
     <h3>📦 Order Management</h3>
@@ -989,6 +993,14 @@ document.getElementById("adminLogin").style.display = "none";
     message.textContent = "❌ Wrong Password!";
     message.style.color = "red";
   }
+}
+function adminLogout() {
+  document.getElementById("adminPanel").style.display = "none";
+  document.getElementById("adminLogin").style.display = "block";
+
+  document.getElementById("adminPassword").value = "";
+  document.getElementById("adminLoginMessage").textContent =
+    "You have been logged out!";
 }
 </script>
 </body>
