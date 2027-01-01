@@ -153,6 +153,10 @@ footer a{color:white}
   <p>Beautiful outfits for women</p>
   <h3>₹499</h3>
   <button onclick="addToCart('Womens Fashion',499)">Add to Cart</button>
+     <button onclick="addToWishlist('Womens Fashion',499)"
+style="background:#d94fa8;margin:5px;">
+❤️ Add to Wishlist
+</button>
   <button onclick="buyNow('Womens Fashion',499)">Buy Now</button>
 </div>
 
@@ -236,7 +240,14 @@ footer a{color:white}
   </div>
 </section>
 
+<section id="wishlist" style="padding:25px;background:#fff0f8;text-align:center;">
+  <h2 style="color:#9b2674;">❤️ My Wishlist</h2>
+  <p>Your Favourite Products</p>
 
+  <div id="wishlistItems">
+    <p>Your wishlist is empty.</p>
+  </div>
+</section>
 <section id="cartBox">
   <h2>🛒 My Cart</h2>
   <p style="color:#9b2674;font-weight:bold;">
@@ -589,7 +600,53 @@ style="background:#d94fa8;color:white;padding:12px 25px;border:none;border-radiu
 
 <script>
 let cart = [];
+let wishlist = JSON.parse(localStorage.getItem("vrindaWishlist")) || [];
 
+function addToWishlist(name, price) {
+  let existing = wishlist.find(item => item.name === name);
+
+  if (existing) {
+    alert("This product is already in your Wishlist!");
+    return;
+  }
+
+  wishlist.push({ name: name, price: price });
+
+  localStorage.setItem("vrindaWishlist", JSON.stringify(wishlist));
+
+  showWishlist();
+
+  alert("❤️ Added to Wishlist!");
+}
+
+function showWishlist() {
+  let output = document.getElementById("wishlistItems");
+
+  if (!output) return;
+
+  if (wishlist.length === 0) {
+    output.innerHTML = "<p>Your wishlist is empty.</p>";
+    return;
+  }
+
+  output.innerHTML = wishlist.map((item, index) => `
+    <div class="card">
+      <h3>❤️ ${item.name}</h3>
+      <p>💰 ₹${item.price}</p>
+      <button onclick="removeFromWishlist(${index})">Remove</button>
+    </div>
+  `).join("");
+}
+
+function removeFromWishlist(index) {
+  wishlist.splice(index, 1);
+
+  localStorage.setItem("vrindaWishlist", JSON.stringify(wishlist));
+
+  showWishlist();
+}
+
+showWishlist();
 function addToCart(name,price){
   let item = cart.find(p => p.name === name);
   if(item){item.qty++;}
