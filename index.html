@@ -662,6 +662,7 @@ function saveOrder(orderId, items, total) {
     items: items,
     total: total,
     date: new Date().toLocaleString()
+ status: "Pending"
   });
 
   localStorage.setItem("vrindaOrders", JSON.stringify(orders));
@@ -686,6 +687,7 @@ function showMyOrders() {
       <p>📦 ${order.items}</p>
       <p>💰 ₹${order.total}</p>
       <p>📅 ${order.date}</p>
+   <p>🚚 Status: ${order.status || "Pending"}</p>
     </div>`
   ).join("");
 }
@@ -730,8 +732,7 @@ const orderId = "VW" + Date.now().toString().slice(-8);
    document.getElementById("orderMessage").style.display = "block";
    document.getElementById("orderMessage").innerHTML =
   "<h2>🎉 Order Placed Successfully!</h2>" +
-  "<p>Thank you " + name + " for shopping with Vrinda World!</p>" +
-  "<h3>Order ID: " + orderId + "</h3>" +
+"<p>Thank you " + name + " for shopping with Vrinda World!</p>" +  "<h3>Order ID: " + orderId + "</h3>" +
   "<p>💖 Your order details have been emailed.</p>";
 saveOrder(orderId, orderItems, orderTotal);
     cart.length = 0;
