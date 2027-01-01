@@ -435,6 +435,23 @@ footer a{color:white}
 <section id="myOrders" style="padding:25px;background:#fff0f8;text-align:center;">
   <h2 style="color:#9b2674;">📦 My Orders</h2>
   <p>Your Order History at Vrinda World</p>
+
+  <div style="margin:15px 0;">
+    <input
+      type="text"
+      id="trackOrderId"
+      placeholder="Enter Your Order ID"
+      style="width:90%;padding:12px;border:2px solid #d94fa8;border-radius:20px;">
+
+    <button onclick="trackMyOrder()">
+      🔍 Track My Order
+    </button>
+  </div>
+
+  <div id="trackingResult"></div>
+
+  <hr>
+
   <div id="myOrderList">
     <p>No orders found yet.</p>
   </div>
@@ -1047,6 +1064,37 @@ function downloadSalesReport() {
 }
 
 showMyOrders();
+ function trackMyOrder() {
+  let orderId = document.getElementById("trackOrderId").value.trim();
+
+  let orders = JSON.parse(localStorage.getItem("vrindaOrders")) || [];
+
+  let result = document.getElementById("trackingResult");
+
+  if (!orderId) {
+    result.innerHTML = "<p>Please enter your Order ID.</p>";
+    return;
+  }
+
+  let order = orders.find(o =>
+    o.orderId.toLowerCase() === orderId.toLowerCase()
+  );
+
+  if (!order) {
+    result.innerHTML = "<p>❌ Order not found!</p>";
+    return;
+  }
+
+  result.innerHTML = `
+    <div class="card">
+      <h3>🌸 Order Tracking</h3>
+      <p>🆔 Order ID: ${order.orderId}</p>
+      <p>📅 Date: ${order.date}</p>
+      <h3>🚚 Status: ${order.status || "Pending"}</h3>
+      <p>Thank you for shopping with Vrinda World! 💖</p>
+    </div>
+  `;
+}
  let alertBox = document.getElementById("newOrderAlert");
 
 if (alertBox) {
