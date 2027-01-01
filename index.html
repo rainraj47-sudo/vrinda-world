@@ -661,9 +661,33 @@ function placeOrder() {
     return;
   }
 
-  alert("Thank you " + name + "! Your order details have been received on this page. Please contact the store to confirm your order.");
+  const orderItems = cart.map(item =>
+    item.name + " | Qty: " + item.qty + " | ₹" + item.price
+  ).join("\n");
+
+  const orderTotal = cart.reduce(
+    (total, item) => total + item.price * item.qty, 0
+  );
+
+  emailjs.send("service_tyjplva", "template_4e1s2go", {
+    customer_name: name,
+    customer_phone: phone,
+    customer_address: address,
+    order_items: orderItems,
+    order_total: "₹" + orderTotal
+  }).then(function() {
+    alert("Thank you " + name + "! Your order has been emailed successfully.");
+  }).catch(function(error) {
+    alert("Email failed. Please try again.");
+    console.log(error);
+  });
 }
 </script>
-
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+<script>
+emailjs.init({
+  publicKey: "2NmHx9HgcgqQM0kfb"
+});
+</script>
 </body>
 </html>
