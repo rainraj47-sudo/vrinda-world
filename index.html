@@ -1041,6 +1041,10 @@ document.getElementById("shippedCount").textContent = shipped;
       <p>💰 ₹${order.total}</p>
       <p>📅 ${order.date}</p>
       <p>🚚 Status: ${order.status || "Pending"}</p>
+      <button onclick="cancelOrder('${order.orderId}')"
+${order.status === "Cancelled" || order.status === "Delivered" ? "disabled" : ""}>
+❌ Cancel Order
+</button>
     </div>`
   ).join("");
 }
@@ -1496,6 +1500,37 @@ function generateInvoice() {
       🖨️ Print / Save as PDF
     </button>
   `;
+}
+function cancelOrder(orderId) {
+  let orders = JSON.parse(localStorage.getItem("vrindaOrders")) || [];
+
+  let order = orders.find(o => o.orderId === orderId);
+
+  if (!order || order.status === "Cancelled" || order.status === "Delivered") {
+    return;
+  }
+
+  if (!confirm("Are you sure you want to cancel this order?")) {
+    return;
+  }
+
+  if (order.items.includes("Womens Fashion")) {
+    let match = order.items.match(/Womens Fashion \| Qty: (\d+)/);
+
+    if (match) {
+      womenStock += Number(match[1]);
+      localStorage.setItem("womenStock", womenStock);
+      showWomenStock();
+    }
+  }
+
+  order.status = "Cancelled";
+
+  localStorage.setItem("vrindaOrders", JSON.stringify(orders));
+
+  showAdminOrders();
+
+  alert("✅ Order Cancelled and Stock Restored!");
 }
 </script>
 </body>
