@@ -155,6 +155,9 @@ footer a{color:white}
      <p style="color:#9b2674;font-weight:bold;">
   📦 Available Stock: <span id="stock-women">10</span>
 </p>
+     <p id="stockStatusWomen" style="font-weight:bold;color:green;">
+  ✅ In Stock
+</p>
   <button onclick="addToCart('Womens Fashion',499)">Add to Cart</button>
      <button onclick="addToWishlist('Womens Fashion',499)"
 style="background:#d94fa8;margin:5px;">
@@ -1336,25 +1339,20 @@ function showWomenStock() {
   document.getElementById("adminStockWomen").textContent = womenStock;
 }
 
-function updateWomenStock() {
-  let newStock = document.getElementById("newStockWomen").value;
-  let message = document.getElementById("stockMessage");
+function showWomenStock() {
+  document.getElementById("stock-women").textContent = womenStock;
+  document.getElementById("adminStockWomen").textContent = womenStock;
 
-  if (newStock === "" || Number(newStock) < 0) {
-    message.textContent = "Please enter a valid stock number!";
-    return;
+  let status = document.getElementById("stockStatusWomen");
+
+  if (womenStock <= 0) {
+    status.textContent = "❌ OUT OF STOCK";
+    status.style.color = "red";
+  } else {
+    status.textContent = "✅ IN STOCK";
+    status.style.color = "green";
   }
-
-  womenStock = Number(newStock);
-
-  localStorage.setItem("womenStock", womenStock);
-
-  showWomenStock();
-
-  message.textContent = "✅ Stock Updated Successfully!";
 }
-
-showWomenStock();
  function adminLogin() {
   const password = document.getElementById("adminPassword").value;
   const message = document.getElementById("adminLoginMessage");
