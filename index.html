@@ -1017,7 +1017,20 @@ function showAdminOrders() {
   let output = document.getElementById("adminOrderList");
 
   if (!count || !output) return;
+let searchBox = document.getElementById("orderSearch");
 
+if (!searchBox) {
+  output.insertAdjacentHTML("beforebegin", `
+    <div style="margin:15px 0;">
+      <input
+        type="text"
+        id="orderSearch"
+        placeholder="🔎 Search Order ID, Customer Name or Mobile"
+        oninput="searchAdminOrders(this.value)"
+        style="width:100%;padding:12px;border:2px solid #9b2674;border-radius:10px;box-sizing:border-box;">
+    </div>
+  `);
+}
   count.textContent = orders.length;
 drawSalesChart();
  let sales = orders.reduce((total, order) => {
@@ -1084,6 +1097,35 @@ ${order.status === "Cancelled" || order.status === "Delivered" ? "disabled" : ""
 }
 
 showAdminOrders();
+ function searchAdminOrders(searchText) {
+  let orders = JSON.parse(localStorage.getItem("vrindaOrders")) || [];
+  let search = searchText.toLowerCase().trim();
+
+  let filteredOrders = orders.filter(order =>
+    String(order.orderId || "").toLowerCase().includes(search) ||
+    String(order.customerName || "").toLowerCase().includes(search) ||
+    String(order.customerPhone || "").toLowerCase().includes(search)
+  );
+
+  let output = document.getElementById("adminOrderList");
+
+  if (filteredOrders.length === 0) {
+    output.innerHTML = "<p>No matching orders found.</p>";
+    return;
+  }
+
+  output.innerHTML = filteredOrders.map(order => `
+    <div class="card">
+      <h3>🆔 ${order.orderId}</h3>
+      <p>👤 ${order.customerName || "Not Available"}</p>
+      <p>📱 ${order.customerPhone || "Not Available"}</p>
+      <p>📦 ${order.items}</p>
+      <p>💰 ₹${order.total}</p>
+      <p>📅 ${order.date}</p>
+      <p>🚚 Status: ${order.status || "Pending"}</p>
+    </div>
+  `).join("");
+}
  function showCustomerManagement() {
   let orders = JSON.parse(localStorage.getItem("vrindaOrders")) || [];
 
