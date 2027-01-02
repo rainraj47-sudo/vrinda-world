@@ -1332,7 +1332,8 @@ saveOrder(orderId, orderItems, orderTotal);
 emailjs.init({
   publicKey: "2NmHx9HgcgqQM0kfb"
 });
-let womenStock = Number(localStorage.getItem("womenStock")) || 10;
+let savedWomenStock = localStorage.getItem("womenStock");
+let womenStock = savedWomenStock === null ? 10 : Number(savedWomenStock);
 
 function showWomenStock() {
   document.getElementById("stock-women").textContent = womenStock;
