@@ -1257,8 +1257,12 @@ function downloadSalesReport() {
       <p>📦 ${order.items}</p>
       <p>💰 ₹${order.total}</p>
       <p>📅 ${order.date}</p>
+      <button onclick="downloadInvoice('${order.orderId}')"
+style="background:#9b2674;color:white;padding:10px 18px;border:none;border-radius:8px;margin-top:10px;">
+🧾 Download Invoice
+</button>
    <p>🚚 Status: ${order.status || "Pending"}</p>
-   <p style="color:#9b2674;font-weight:bold;">
+   
 <div style="margin-top:15px;padding:12px;background:#fff0f7;border-radius:10px;">
   <h4 style="color:#9b2674;">📍 Order Tracking</h4>
  <div style="height:12px;background:#ead3e1;border-radius:20px;overflow:hidden;margin:15px 0;">
@@ -1284,7 +1288,71 @@ function downloadSalesReport() {
     </div>`
   ).join("");
 }
+function downloadInvoice(orderId) {
+  let orders = JSON.parse(localStorage.getItem("vrindaOrders")) || [];
 
+  let order = orders.find(o => o.orderId === orderId);
+
+  if (!order) {
+    alert("Order not found!");
+    return;
+  }
+
+  let invoiceWindow = window.open("", "_blank");
+
+  if (!invoiceWindow) {
+    alert("Please allow pop-ups to download invoice.");
+    return;
+  }
+
+  let safe = value => String(value ?? "").replace(/[&<>"']/g, char => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#39;"
+  }[char]));
+
+  invoiceWindow.document.write(`
+    <html>
+    <head>
+      <title>VRINDA WORLD Invoice</title>
+      <style>
+        body {
+          font-family: Arial;
+          padding: 25px;
+          color: #333;
+        }
+        .invoice {
+          border: 2px solid #9b2674;
+          padding: 25px;
+          border-radius: 12px;
+        }
+        h1 { color: #9b2674; }
+      </style>
+    </head>
+    <body>
+      <div class="invoice">
+        <h1>🌸 VRINDA WORLD</h1>
+        <h2>ORDER INVOICE</h2>
+        <hr>
+        <p><b>Order ID:</b> ${safe(order.orderId)}</p>
+        <p><b>Date:</b> ${safe(order.date)}</p>
+        <p><b>Items:</b> ${safe(order.items)}</p>
+        <h2>Total Amount: ₹${safe(order.total)}</h2>
+        <p><b>Order Status:</b> ${safe(order.status || "Pending")}</p>
+        <hr>
+        <h3>Thank You for Shopping!</h3>
+        <p>VRINDA WORLD</p>
+      </div>
+    </body>
+    </html>
+  `);
+
+  invoiceWindow.document.close();
+  invoiceWindow.focus();
+  invoiceWindow.print();
+}
 showMyOrders();
  function trackMyOrder() {
   let orderId = document.getElementById("trackOrderId").value.trim();
