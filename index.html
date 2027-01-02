@@ -1336,10 +1336,6 @@ let savedWomenStock = localStorage.getItem("womenStock");
 let womenStock = savedWomenStock === null ? 10 : Number(savedWomenStock);
 
 function showWomenStock() {
-  document.getElementById("stock-women").textContent = womenStock;
-  document.getElementById("adminStockWomen").textContent = womenStock;
-}
-
 function showWomenStock() {
   document.getElementById("stock-women").textContent = womenStock;
   document.getElementById("adminStockWomen").textContent = womenStock;
@@ -1349,7 +1345,7 @@ function showWomenStock() {
   if (womenStock <= 0) {
     status.textContent = "❌ OUT OF STOCK";
     status.style.color = "red";
-    } else {
+  } else {
     status.textContent = "✅ IN STOCK";
     status.style.color = "green";
   }
@@ -1361,8 +1357,6 @@ function showWomenStock() {
     addButton.textContent = womenStock <= 0
       ? "❌ Out of Stock"
       : "Add to Cart";
-  }
-}
   }
 }
 function updateWomenStock() {
