@@ -1354,6 +1354,24 @@ function showWomenStock() {
     status.style.color = "green";
   }
 }
+function updateWomenStock() {
+  let newStock = document.getElementById("newStockWomen").value;
+  let message = document.getElementById("stockMessage");
+
+  if (newStock === "" || Number(newStock) < 0) {
+    message.textContent = "Please enter a valid stock number!";
+    return;
+  }
+
+  womenStock = Number(newStock);
+  localStorage.setItem("womenStock", womenStock);
+
+  showWomenStock();
+
+  message.textContent = "✅ Stock Updated Successfully!";
+}
+
+showWomenStock();
  function adminLogin() {
   const password = document.getElementById("adminPassword").value;
   const message = document.getElementById("adminLoginMessage");
