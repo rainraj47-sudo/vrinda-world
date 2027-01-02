@@ -1044,6 +1044,15 @@ document.getElementById("shippedCount").textContent = shipped;
       <p>🚚 Status: ${order.status || "Pending"}</p>
       <div style="margin-top:15px;padding:15px;background:#fff0f7;border-radius:10px;">
   <h4 style="color:#9b2674;">📍 Order Tracking</h4>
+ <div style="height:12px;background:#ead3e1;border-radius:20px;overflow:hidden;margin:15px 0;">
+  <div style="
+    height:100%;
+    width:${order.status === "Delivered" ? 100 : order.status === "Shipped" ? 75 : order.status === "Confirmed" ? 50 : order.status === "Cancelled" ? 0 : 25}%;
+    background:#9b2674;
+    border-radius:20px;
+    transition:width 0.5s;">
+  </div>
+</div>
   ${
     order.status === "Cancelled"
     ? "<p style='color:red;font-weight:bold;'>❌ Order Cancelled</p>"
@@ -1252,6 +1261,15 @@ function downloadSalesReport() {
    <p style="color:#9b2674;font-weight:bold;">
 <div style="margin-top:15px;padding:12px;background:#fff0f7;border-radius:10px;">
   <h4 style="color:#9b2674;">📍 Order Tracking</h4>
+ <div style="height:12px;background:#ead3e1;border-radius:20px;overflow:hidden;margin:15px 0;">
+  <div style="
+    height:100%;
+    width:${order.status === "Delivered" ? 100 : order.status === "Shipped" ? 75 : order.status === "Confirmed" ? 50 : order.status === "Cancelled" ? 0 : 25}%;
+    background:#9b2674;
+    border-radius:20px;
+    transition:width 0.5s;">
+  </div>
+</div>
   ${
     order.status === "Cancelled"
     ? "<p style='color:red;font-weight:bold;'>❌ Order Cancelled</p>"
