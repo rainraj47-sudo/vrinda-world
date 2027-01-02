@@ -279,7 +279,19 @@ style="background:#d94fa8;margin:5px;">
 <section id="checkout">
   <h2>📦 Checkout Demo</h2>
   <div class="card">
-    <p>Demo only. Do not enter real personal information.</p>
+   <h3 style="color:#9b2674;">🎁 Apply Coupon</h3>
+
+<input
+  type="text"
+  id="couponCode"
+  placeholder="Enter Coupon Code">
+
+<button onclick="applyCoupon()">
+  Apply Coupon
+</button>
+
+<div id="couponMessage"></div>
+   <p>Demo only. Do not enter real personal information.</p>
     <input id="customerName" placeholder="Sample Name">
     <button onclick="previewOrder()">Create Order Preview</button>
    <div id="orderMessage" style="padding:20px;background:#fff0f8;border-radius:15px;text-align:center;color:#9b2674;"></div>
@@ -703,16 +715,40 @@ function clearCart(){
   cart = [];
   updateCart();
 }
+let discountPercent = 0;
 
+function applyCoupon() {
+  let code = document.getElementById("couponCode").value.trim().toUpperCase();
+  let message = document.getElementById("couponMessage");
+
+  if (code === "VRINDA10") {
+    discountPercent = 10;
+  } else if (code === "WELCOME20") {
+    discountPercent = 20;
+  } else {
+    discountPercent = 0;
+    message.innerHTML = "❌ Invalid Coupon Code!";
+    return;
+  }
+
+  message.innerHTML = "🎉 Coupon Applied! " + discountPercent + "% Discount.";
+}
 function previewOrder(){
   if(cart.length === 0){
     alert("Please add products to cart first!");
     return;
   }
-  let total = cart.reduce((sum,item)=>sum+item.price*item.qty,0);
-  document.getElementById("orderMessage").textContent =
-    "Demo Order Preview Created! Total: ₹" + total +
-    ". This order has not been sent or saved.";
+ let total = cart.reduce((sum,item)=>sum+item.price*item.qty,0);
+
+let discount = total * discountPercent / 100;
+let finalTotal = total - discount;
+  document.getElementById("orderMessage").innerHTML =
+  "<h3>🎉 Demo Order Preview</h3>" +
+  "<p>Original Total: ₹" + total + "</p>" +
+  "<p>Discount: " + discountPercent + "%</p>" +
+  "<p>Discount Amount: ₹" + discount.toFixed(2) + "</p>" +
+  "<h2>Final Total: ₹" + finalTotal.toFixed(2) + "</h2>" +
+  "<p>This is only a demo preview. No order has been sent or saved.</p>";
 }
 
 function readBlog(type){
