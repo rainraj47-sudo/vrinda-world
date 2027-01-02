@@ -1598,19 +1598,20 @@ function adminLogout() {
     "You have been logged out!";
 }
 function searchAdminOrders() {
-  let searchId = document.getElementById("adminOrderSearch").value.trim().toLowerCase();
+  let searchText = document.getElementById("adminOrderSearch").value.trim().toLowerCase();
 
   let orders = JSON.parse(localStorage.getItem("vrindaOrders")) || [];
-
   let result = document.getElementById("adminSearchResult");
 
-  if (!searchId) {
-    result.innerHTML = "<p>Please enter an Order ID.</p>";
+  if (!searchText) {
+    result.innerHTML = "<p>Please enter Order ID, Name or Mobile.</p>";
     return;
   }
 
   let found = orders.filter(order =>
-    order.orderId.toLowerCase().includes(searchId)
+    String(order.orderId || "").toLowerCase().includes(searchText) ||
+    String(order.customerName || "").toLowerCase().includes(searchText) ||
+    String(order.customerPhone || "").toLowerCase().includes(searchText)
   );
 
   if (found.length === 0) {
@@ -1621,6 +1622,8 @@ function searchAdminOrders() {
   result.innerHTML = found.map(order => `
     <div class="card">
       <h3>🆔 ${order.orderId}</h3>
+      <p>👤 ${order.customerName || "Not Available"}</p>
+      <p>📱 ${order.customerPhone || "Not Available"}</p>
       <p>📦 ${order.items}</p>
       <p>💰 ₹${order.total}</p>
       <p>📅 ${order.date}</p>
