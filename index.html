@@ -985,7 +985,10 @@ function saveOrder(orderId, items, total) {
     items: items,
     total: total,
     date: new Date().toLocaleString(),
-status: "Pending"
+    customerName: window.lastCustomerName || "",
+    customerPhone: window.lastCustomerPhone || "",
+    customerAddress: window.lastCustomerAddress || "",
+    status: "Pending"
   });
 
   localStorage.setItem("vrindaOrders", JSON.stringify(orders));
@@ -1336,6 +1339,9 @@ function downloadInvoice(orderId) {
         <h1>🌸 VRINDA WORLD</h1>
         <h2>ORDER INVOICE</h2>
         <hr>
+       <p><b>Customer Name:</b> ${safe(order.customerName || "Not Available")}</p>
+<p><b>Mobile Number:</b> ${safe(order.customerPhone || "Not Available")}</p>
+<p><b>Delivery Address:</b> ${safe(order.customerAddress || "Not Available")}</p>
         <p><b>Order ID:</b> ${safe(order.orderId)}</p>
         <p><b>Date:</b> ${safe(order.date)}</p>
         <p><b>Items:</b> ${safe(order.items)}</p>
@@ -1432,7 +1438,10 @@ const orderId = "VW" + Date.now().toString().slice(-8);
   "<h2>🎉 Order Placed Successfully!</h2>" +
 "<p>Thank you " + name + " for shopping with Vrinda World!</p>" +  "<h3>Order ID: " + orderId + "</h3>" +
   "<p>💖 Your order details have been emailed.</p>";
-saveOrder(orderId, orderItems, orderTotal);
+window.lastCustomerName = name;
+window.lastCustomerPhone = phone;
+window.lastCustomerAddress = address;
+   saveOrder(orderId, orderItems, orderTotal);
    cart.forEach(item => {
   if (item.name === "Womens Fashion") {
     womenStock -= item.qty;
