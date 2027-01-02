@@ -152,6 +152,9 @@ footer a{color:white}
   <h3>👗 Women's Fashion</h3>
   <p>Beautiful outfits for women</p>
   <h3>₹499</h3>
+     <p style="color:#9b2674;font-weight:bold;">
+  📦 Available Stock: <span id="stock-women">10</span>
+</p>
   <button onclick="addToCart('Womens Fashion',499)">Add to Cart</button>
      <button onclick="addToWishlist('Womens Fashion',499)"
 style="background:#d94fa8;margin:5px;">
@@ -499,6 +502,27 @@ style="background:#d94fa8;margin:5px;">
 </section>
 <section id="adminPanel" style="display:none;padding:25px;background:#fce4f3;text-align:center;border-radius:15px;">
   <h2 style="color:#9b2674;">👑 VRINDA WORLD ADMIN PANEL</h2>
+ <div class="card" style="margin-top:20px;padding:20px;">
+  <h3 style="color:#9b2674;">📦 Stock Management</h3>
+
+  <p>👗 Women's Fashion</p>
+
+  <p>Available Stock:
+    <span id="adminStockWomen">10</span>
+  </p>
+
+  <input
+    type="number"
+    id="newStockWomen"
+    placeholder="Enter New Stock"
+    min="0">
+
+  <button onclick="updateWomenStock()">
+    Update Stock
+  </button>
+
+  <p id="stockMessage"></p>
+</div>
  <div id="newOrderAlert"
   <div class="card" style="margin-top:20px;padding:20px;">
   <h3 style="color:#9b2674;">🔔 Notification History</h3>
@@ -1258,7 +1282,33 @@ saveOrder(orderId, orderItems, orderTotal);
 emailjs.init({
   publicKey: "2NmHx9HgcgqQM0kfb"
 });
-function adminLogin() {
+let womenStock = Number(localStorage.getItem("womenStock")) || 10;
+
+function showWomenStock() {
+  document.getElementById("stock-women").textContent = womenStock;
+  document.getElementById("adminStockWomen").textContent = womenStock;
+}
+
+function updateWomenStock() {
+  let newStock = document.getElementById("newStockWomen").value;
+  let message = document.getElementById("stockMessage");
+
+  if (newStock === "" || Number(newStock) < 0) {
+    message.textContent = "Please enter a valid stock number!";
+    return;
+  }
+
+  womenStock = Number(newStock);
+
+  localStorage.setItem("womenStock", womenStock);
+
+  showWomenStock();
+
+  message.textContent = "✅ Stock Updated Successfully!";
+}
+
+showWomenStock();
+ function adminLogin() {
   const password = document.getElementById("adminPassword").value;
   const message = document.getElementById("adminLoginMessage");
 
