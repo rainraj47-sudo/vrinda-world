@@ -1005,6 +1005,7 @@ function updateOrderStatus(orderId, newStatus) {
   localStorage.setItem("vrindaOrders", JSON.stringify(orders));
 
   showMyOrders();
+  showAdminOrders();
 }
 function showAdminOrders() {
   let orders = JSON.parse(localStorage.getItem("vrindaOrders")) || [];
@@ -1227,12 +1228,9 @@ function downloadSalesReport() {
       <p>💰 ₹${order.total}</p>
       <p>📅 ${order.date}</p>
    <p>🚚 Status: ${order.status || "Pending"}</p>
-   <select onchange="updateOrderStatus('${order.orderId}', this.value)">
-  <option value="Pending" ${order.status === "Pending" ? "selected" : ""}>Pending</option>
-  <option value="Confirmed" ${order.status === "Confirmed" ? "selected" : ""}>Confirmed</option>
-  <option value="Shipped" ${order.status === "Shipped" ? "selected" : ""}>Shipped</option>
-  <option value="Delivered" ${order.status === "Delivered" ? "selected" : ""}>Delivered</option>
-</select>
+   <p style="color:#9b2674;font-weight:bold;">
+  📍 Your Order Status: ${order.status || "Pending"}
+</p>
     </div>`
   ).join("");
 }
