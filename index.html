@@ -1349,6 +1349,15 @@ function showWomenStock() {
     status.textContent = "❌ OUT OF STOCK";
     status.style.color = "red";
   } else {
+   let alertBox = document.getElementById("lowStockAlert");
+
+if (alertBox) {
+  if (womenStock <= 5) {
+    alertBox.textContent = "⚠️ Low Stock Alert! Only " + womenStock + " items left.";
+  } else {
+    alertBox.textContent = "";
+  }
+}
     status.textContent = "✅ IN STOCK";
     status.style.color = "green";
   }
