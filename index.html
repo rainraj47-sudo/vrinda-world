@@ -683,10 +683,43 @@ function removeFromWishlist(index) {
 }
 
 showWishlist();
-function addToCart(name,price){
+function addToCart(name, price) {
+  if (name === "Womens Fashion" && womenStock <= 0) {
+    alert("❌ Out of Stock!");
+    return;
+  }
+
   let item = cart.find(p => p.name === name);
-  if(item){item.qty++;}
-  else{cart.push({name:name,price:price,qty:1});}
+
+  if (item) {
+    if (name === "Womens Fashion" && item.qty >= womenStock) {
+      alert("Only " + womenStock + " items available!");
+      return;
+    }
+    item.qty++;
+  } else {
+    cart.push({name:name, price:price, qty:1});
+  }
+
+  updateCart();
+}
+
+function changeQty(index, amount) {
+  let item = cart[index];
+
+  if (amount > 0 &&
+      item.name === "Womens Fashion" &&
+      item.qty >= womenStock) {
+    alert("Only " + womenStock + " items available!");
+    return;
+  }
+
+  item.qty += amount;
+
+  if (item.qty <= 0) {
+    cart.splice(index, 1);
+  }
+
   updateCart();
 }
 
@@ -724,11 +757,7 @@ function updateCart(){
   document.getElementById("cartTotal").textContent = "Total: ₹" + total;
 }
 
-function changeQty(index,amount){
-  cart[index].qty += amount;
-  if(cart[index].qty <= 0) cart.splice(index,1);
-  updateCart();
-}
+
 
 function removeItem(index){
   cart.splice(index,1);
@@ -762,6 +791,12 @@ function previewOrder(){
     alert("Please add products to cart first!");
     return;
   }
+if (cart.some(item =>
+  item.name === "Womens Fashion" && item.qty > womenStock
+)) {
+  alert("❌ Not enough stock available!");
+  return;
+}
  let total = cart.reduce((sum,item)=>sum+item.price*item.qty,0);
 
 let discount = total * discountPercent / 100;
@@ -773,6 +808,18 @@ let finalTotal = total - discount;
   "<p>Discount Amount: ₹" + discount.toFixed(2) + "</p>" +
   "<h2>Final Total: ₹" + finalTotal.toFixed(2) + "</h2>" +
   "<p>This is only a demo preview. No order has been sent or saved.</p>";
+let womenItem = cart.find(item => item.name === "Womens Fashion");
+
+if (womenItem) {
+  womenStock -= womenItem.qty;
+
+  localStorage.setItem("womenStock", womenStock);
+
+  showWomenStock();
+}
+
+cart.length = 0;
+updateCart();
 }
 
 function readBlog(type){
