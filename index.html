@@ -158,7 +158,7 @@ footer a{color:white}
      <p id="stockStatusWomen" style="font-weight:bold;color:green;">
   ✅ In Stock
 </p>
-  <button onclick="addToCart('Womens Fashion',499)">Add to Cart</button>
+  <button id="womenAddToCartBtn" onclick="addToCart('Womens Fashion',499)">Add to Cart</button>
      <button onclick="addToWishlist('Womens Fashion',499)"
 style="background:#d94fa8;margin:5px;">
 ❤️ Add to Wishlist
@@ -1349,9 +1349,20 @@ function showWomenStock() {
   if (womenStock <= 0) {
     status.textContent = "❌ OUT OF STOCK";
     status.style.color = "red";
-  } else {
+    } else {
     status.textContent = "✅ IN STOCK";
     status.style.color = "green";
+  }
+
+  let addButton = document.getElementById("womenAddToCartBtn");
+
+  if (addButton) {
+    addButton.disabled = womenStock <= 0;
+    addButton.textContent = womenStock <= 0
+      ? "❌ Out of Stock"
+      : "Add to Cart";
+  }
+}
   }
 }
 function updateWomenStock() {
