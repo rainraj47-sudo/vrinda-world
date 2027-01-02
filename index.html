@@ -1042,6 +1042,14 @@ document.getElementById("shippedCount").textContent = shipped;
       <p>💰 ₹${order.total}</p>
       <p>📅 ${order.date}</p>
       <p>🚚 Status: ${order.status || "Pending"}</p>
+      <select
+  onchange="updateOrderStatus('${order.orderId}', this.value)"
+  ${order.status === "Cancelled" || order.status === "Delivered" ? "disabled" : ""}>
+  <option value="Pending" ${order.status === "Pending" ? "selected" : ""}>Pending</option>
+  <option value="Confirmed" ${order.status === "Confirmed" ? "selected" : ""}>Confirmed</option>
+  <option value="Shipped" ${order.status === "Shipped" ? "selected" : ""}>Shipped</option>
+  <option value="Delivered" ${order.status === "Delivered" ? "selected" : ""}>Delivered</option>
+</select>
       <button onclick="cancelOrder('${order.orderId}')"
 ${order.status === "Cancelled" || order.status === "Delivered" ? "disabled" : ""}>
 ❌ Cancel Order
