@@ -1042,6 +1042,19 @@ document.getElementById("shippedCount").textContent = shipped;
       <p>💰 ₹${order.total}</p>
       <p>📅 ${order.date}</p>
       <p>🚚 Status: ${order.status || "Pending"}</p>
+      <div style="margin-top:15px;padding:15px;background:#fff0f7;border-radius:10px;">
+  <h4 style="color:#9b2674;">📍 Order Tracking</h4>
+  ${
+    order.status === "Cancelled"
+    ? "<p style='color:red;font-weight:bold;'>❌ Order Cancelled</p>"
+    : `
+      <p>${["Pending","Confirmed","Shipped","Delivered"].includes(order.status || "Pending") ? "✅" : "⏳"} Order Placed</p>
+      <p>${["Confirmed","Shipped","Delivered"].includes(order.status) ? "✅" : "⏳"} Confirmed</p>
+      <p>${["Shipped","Delivered"].includes(order.status) ? "✅" : "⏳"} Shipped</p>
+      <p>${order.status === "Delivered" ? "✅" : "⏳"} Delivered</p>
+    `
+  }
+</div>
       <select
   onchange="updateOrderStatus('${order.orderId}', this.value)"
   ${order.status === "Cancelled" || order.status === "Delivered" ? "disabled" : ""}>
