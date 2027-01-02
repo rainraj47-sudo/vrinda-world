@@ -1313,6 +1313,15 @@ const orderId = "VW" + Date.now().toString().slice(-8);
 "<p>Thank you " + name + " for shopping with Vrinda World!</p>" +  "<h3>Order ID: " + orderId + "</h3>" +
   "<p>💖 Your order details have been emailed.</p>";
 saveOrder(orderId, orderItems, orderTotal);
+   cart.forEach(item => {
+  if (item.name === "Womens Fashion") {
+    womenStock -= item.qty;
+  }
+});
+
+localStorage.setItem("womenStock", womenStock);
+
+showWomenStock();
   showMonthlySales();
    cart.length = 0;
     updateCart();
